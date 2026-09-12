@@ -1,0 +1,5 @@
+{
+  "project": "06-three-screen-game",
+  "status": "NOT_RUN_ENVIRONMENT",
+  "reason": "Local HTTP navigation was blocked in the same browser environment; full browser test deferred to local Codex."
+}

@@ -1,0 +1,19 @@
+{
+  "reviewedDate": "2026-09-12",
+  "repositoriesOrDocs": [
+    {
+      "name": "wut",
+      "url": "https://github.com/devkitPro/wut",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    },
+    {
+      "name": "Aroma",
+      "url": "https://aroma.foryour.cafe/",
+      "commit": null,
+      "vendored": false,
+      "buildVerified": false
+    }
+  ]
+}
