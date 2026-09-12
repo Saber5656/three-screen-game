@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-12",
+  "environment": {
+    "os": "macOS 26.6.2",
+    "architecture": "arm64",
+    "node": "v26.0.0",
+    "python": "3.14.5",
+    "clang": "Apple clang 21.0.0"
+  },
+  "project": "three-screen-game",
+  "checks": [
+    {
+      "layer": "node",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/game.test.mjs",
+        "tests/http.test.mjs",
+        "tests/integration.test.mjs"
+      ],
+      "exit_code": 0,
+      "tests": 13,
+      "log": "local-baseline-node.txt"
+    },
+    {
+      "layer": "host-c",
+      "command": [
+        "python3",
+        "tools/test_native.py"
+      ],
+      "exit_code": 0,
+      "tests": null,
+      "log": "local-baseline-host-c.txt"
+    }
+  ],
+  "browser_e2e": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "actual_llm": "NOT_APPLICABLE",
+  "browser_cli_help": "PASS",
+  "wiiu_target_build": "NOT_RUN",
+  "notes": "wiiu-dualscreenの実機結果を再利用し、wiiu-curlのターゲットリンクを確認する。実TV・GamePad・スマホで秘密情報の分離、協力操作、切断・再接続を検証する。"
+}

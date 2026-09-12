@@ -1,4 +1,6 @@
-# 06 · TV＋GamePad＋スマホ：秘密情報を分けた協力ゲーム
+# TV＋GamePad＋スマホ：秘密情報を分けた協力ゲーム
+
+ローカル管理名：`three-screen-game`。取り込み元・復元用コミットは[ORIGIN.json](ORIGIN.json)、現在の検証結果は[LOCAL_RESULTS.md](LOCAL_RESULTS.md)を参照。
 
 作成日: 2026-09-12 / 対象: Saberの所有機器 / 状態: **実機MVP未検証**
 
