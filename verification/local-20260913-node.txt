@@ -1,0 +1,31 @@
+
+> three-screen-game@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ selection completes before confirmation and each uses the next accepted sequence (7.187833ms)
+✔ after rejected action refreshes server sequence for the next operation (2.771791ms)
+✔ older polling response cannot overwrite the accepted state (0.147292ms)
+✔ a queued action from an old round is not applied to the new round (1.820958ms)
+✔ privacy: TVとadminの初期JSONに秘密を含めない (1.310667ms)
+✔ privacy: GamePadとphoneへ片方の手がかりだけ (0.093083ms)
+✔ auth: playerトークン分離と偽token拒否 (0.1255ms)
+✔ game: 二者が正解を選択・確定してwin (1.633208ms)
+✔ game: 不正解、round後の操作拒否、admin再開 (0.246333ms)
+✔ auth: TVの操作とplayerのnextを拒否 (0.073542ms)
+✔ game: 順序逆転と不正valueを拒否 (0.073541ms)
+✔ native: GamePad向け固定形式で行秘密を配らない (0.061875ms)
+✔ revision orders snapshots across roles and only advances for accepted actions (0.217375ms)
+✔ an action sent in an earlier round is rejected before consuming its sequence (0.572333ms)
+✔ HTTP: APIはBearer認証必須 (24.105791ms)
+✔ HTTP: 異なるOriginは拒否 (6.475333ms)
+✔ HTTP: JSON型、サイズ、MIMEを検証 (8.045375ms)
+✔ HTTP: 静的UIとCSP、未定義API (7.585125ms)
+✔ integration: role偽装不可・秘密分離・nativeスナップショット (34.319958ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.540667

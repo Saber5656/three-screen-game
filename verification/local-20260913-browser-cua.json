@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "admin initial JSON has no clueCol/clueRow",
+    "gamepad sees clueCol only; phone sees clueRow only",
+    "both choose and confirm correct coordinate: won",
+    "admin next round: round=2, playing, revision=5",
+    "after reconnect-close repair: reload all roles, reconnect gamepad, choose/confirm both roles; round=2 won, revision=9, nextSeq=4 for each player"
+  ],
+  "hardware": "NOT_RUN",
+  "date": "2026-09-13",
+  "method": "Codex in-app browser, CUA accessibility actions on live localhost server",
+  "pointer": "Mac mouse; not physical device touch",
+  "result": "PASS for listed operations only"
+}

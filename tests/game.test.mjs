@@ -8,3 +8,22 @@ test('game: 不正解、round後の操作拒否、admin再開',()=>{const g=setu
 test('auth: TVの操作とplayerのnextを拒否',()=>{const g=setup();assert.throws(()=>g.apply('tv',{action:'choose',value:0,seq:0}));assert.throws(()=>g.apply('phone',{action:'next',seq:0}));});
 test('game: 順序逆転と不正valueを拒否',()=>{const g=setup();g.apply('phone',{action:'confirm',seq:5});assert.throws(()=>g.apply('phone',{action:'confirm',seq:5}));assert.throws(()=>g.apply('gamepad',{action:'choose',value:5,seq:0}));});
 test('native: GamePad向け固定形式で行秘密を配らない',()=>{assert.equal(setup().native(),'V1 1 0 0 0 0 0 2 0\n');});
+
+test('revision orders snapshots across roles and only advances for accepted actions',()=>{
+ const game=new ThreeScreen('admin');
+ assert.equal(game.view('phone').revision,0);
+ game.apply('gamepad',{action:'choose',value:2,seq:0});
+ assert.equal(game.view('phone').revision,1);
+ assert.throws(()=>game.apply('gamepad',{action:'confirm',seq:0}));
+ assert.equal(game.view('tv').revision,1);
+ game.apply('phone',{action:'confirm',seq:0});
+ assert.equal(game.view('gamepad').revision,2);
+ game.apply('admin',{action:'next',seq:0});
+ assert.equal(game.view('phone').revision,3);
+});
+
+test('an action sent in an earlier round is rejected before consuming its sequence',()=>{
+ const game=new ThreeScreen('admin');game.apply('admin',{action:'next',seq:0});
+ assert.throws(()=>game.apply('gamepad',{action:'choose',value:2,seq:0,round:1}),/ラウンド/);
+ assert.equal(game.view('gamepad').nextSeq,0);assert.equal(game.view('gamepad').revision,1);
+});
